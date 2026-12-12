@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="420" viewBox="0 0 400 350" role="img" aria-labelledby="title desc" lang="en">
+  <title id="title">P50 on the final panel</title>
+  <desc id="desc">Target ranking (PDS) 0.7034. Direction reach 0.1435. Fold-change accuracy 0.1314. Pooled expression (MSE) 0.1253. Direction fidelity 0.0135. DE overlap -0.0201.</desc>
+  <rect width="400" height="350" fill="#fff"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#172e3c">
+    <text x="16" y="33" font-size="25" font-weight="700">P50 on the final panel</text>
+    <text x="16" y="56" fill="#455e6b">Zero = the line’s mean knockdown response</text>
+    <text x="16" y="84">Target ranking (PDS)</text>
+    <text x="383" y="84" text-anchor="end">0.7034</text>
+    <rect x="35.00" y="89" width="298.94" height="10" fill="#176184"/>
+    <path d="M35 86v16" stroke="#455e6b"/>
+    <text x="16" y="130">Direction reach</text>
+    <text x="383" y="130" text-anchor="end">0.1435</text>
+    <rect x="35.00" y="135" width="60.99" height="10" fill="#176184"/>
+    <path d="M35 132v16" stroke="#455e6b"/>
+    <text x="16" y="176">Fold-change accuracy</text>
+    <text x="383" y="176" text-anchor="end">0.1314</text>
+    <rect x="35.00" y="181" width="55.84" height="10" fill="#176184"/>
+    <path d="M35 178v16" stroke="#455e6b"/>
+    <text x="16" y="222">Pooled expression (MSE)</text>
+    <text x="383" y="222" text-anchor="end">0.1253</text>
+    <rect x="35.00" y="227" width="53.25" height="10" fill="#176184"/>
+    <path d="M35 224v16" stroke="#455e6b"/>
+    <text x="16" y="268">Direction fidelity</text>
+    <text x="383" y="268" text-anchor="end">0.0135</text>
+    <rect x="35.00" y="273" width="5.74" height="10" fill="#176184"/>
+    <path d="M35 270v16" stroke="#455e6b"/>
+    <text x="16" y="314">DE overlap</text>
+    <text x="383" y="314" text-anchor="end">-0.0201</text>
+    <rect x="26.46" y="319" width="8.54" height="10" fill="#964623"/>
+    <path d="M35 316v16" stroke="#455e6b"/>
+  </g>
+</svg>

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="708" viewBox="0 0 400 590" role="img" aria-labelledby="title" aria-describedby="desc" lang="en" xml:lang="en">
+  <title id="title">VCC 2026 validation board scores</title>
+  <desc id="desc">Horizontal dot plot of 12 selected entries in submission order. Each score is the mean of six scaled validation metrics. First transfer model 0.0636. Unshrunk averaging 0.0739. Pooled controls 0.0900. KOLF, GO, identity fixes 0.1028. Orion, weights and D1 0.1267. Effect amplitude × 1.3 0.1362. Gene set + shrinkage 0.1471. Output + ridge 0.1822. 10-axis deflation 0.1876. Bulk amplitude 0.6 0.1926. Rank-16 + rematch 0.1938. Best entry (P40) 0.1945. Some entries combine several changes. Other attempts include lower scores and repeats. P41, submitted after the best entry, scored 0.1927.</desc>
+  <rect width="400" height="590" fill="#ffffff"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#172e3c">
+    <text x="20" y="42" font-size="28" font-weight="700">Validation board scores</text>
+    <g fill="#455e6b" font-size="16">
+      <text x="20" y="67">12 selected entries in submission order</text>
+      <text x="20" y="87">Mean of six scaled metrics</text>
+    </g>
+    <rect x="10" y="130" width="380" height="28" rx="5" fill="#eaf3f7"/>
+    <rect x="10" y="460" width="380" height="28" rx="5" fill="#eaf3f7"/>
+    <g fill="#455e6b" font-size="15">
+      <line x1="208" y1="121" x2="208" y2="494" stroke="#bdcdd5"/>
+      <text x="208" y="113" text-anchor="middle">0.06</text>
+      <line x1="261" y1="121" x2="261" y2="494" stroke="#bdcdd5"/>
+      <text x="261" y="113" text-anchor="middle">0.13</text>
+      <line x1="314" y1="121" x2="314" y2="494" stroke="#bdcdd5"/>
+      <text x="314" y="113" text-anchor="middle">0.20</text>
+      <text x="380" y="113" text-anchor="end" font-weight="700">Score</text>
+    </g>
+    <g font-size="16">
+      <g font-weight="700">
+        <text x="20" y="149">First transfer model</text>
+        <circle cx="210.73" cy="144" r="5.5" fill="#176184"/>
+        <text x="380" y="149" text-anchor="end">0.0636</text>
+      </g>
+      <g font-weight="400">
+        <text x="20" y="179">Unshrunk averaging</text>
+        <circle cx="218.52" cy="174" r="4" fill="#176184"/>
+        <text x="380" y="179" text-anchor="end">0.0739</text>
+      </g>
+      <g font-weight="400">
+        <text x="20" y="209">Pooled controls</text>
+        <circle cx="230.71" cy="204" r="4" fill="#176184"/>
+        <text x="380" y="209" text-anchor="end">0.0900</text>
+      </g>
+      <g font-weight="400">
+        <text x="20" y="239">KOLF, GO, identity fixes</text>
+        <circle cx="240.41" cy="234" r="4" fill="#176184"/>
+        <text x="380" y="239" text-anchor="end">0.1028</text>
+      </g>
+      <g font-weight="400">
+        <text x="20" y="269">Orion, weights and D1</text>
+        <circle cx="258.50" cy="264" r="4" fill="#176184"/>
+        <text x="380" y="269" text-anchor="end">0.1267</text>
+      </g>
+      <g font-weight="400">
+        <text x="20" y="299">Effect amplitude × 1.3</text>
+        <circle cx="265.69" cy="294" r="4" fill="#176184"/>
+        <text x="380" y="299" text-anchor="end">0.1362</text>
+      </g>
+      <g font-weight="400">
+        <text x="20" y="329">Gene set + shrinkage</text>
+        <circle cx="273.95" cy="324" r="4" fill="#176184"/>
+        <text x="380" y="329" text-anchor="end">0.1471</text>
+      </g>
+      <g font-weight="400">
+        <text x="20" y="359">Output + ridge</text>
+        <circle cx="300.52" cy="354" r="4" fill="#176184"/>
+        <text x="380" y="359" text-anchor="end">0.1822</text>
+      </g>
+      <g font-weight="400">
+        <text x="20" y="389">10-axis deflation</text>
+        <circle cx="304.61" cy="384" r="4" fill="#176184"/>
+        <text x="380" y="389" text-anchor="end">0.1876</text>
+      </g>
+      <g font-weight="400">
+        <text x="20" y="419">Bulk amplitude 0.6</text>
+        <circle cx="308.40" cy="414" r="4" fill="#176184"/>
+        <text x="380" y="419" text-anchor="end">0.1926</text>
+      </g>
+      <g font-weight="400">
+        <text x="20" y="449">Rank-16 + rematch</text>
+        <circle cx="309.31" cy="444" r="4" fill="#176184"/>
+        <text x="380" y="449" text-anchor="end">0.1938</text>
+      </g>
+      <g font-weight="700">
+        <text x="20" y="479">Best entry (P40)</text>
+        <circle cx="309.84" cy="474" r="5.5" fill="#176184"/>
+        <text x="380" y="479" text-anchor="end">0.1945</text>
+      </g>
+    </g>
+    <path d="M20 503H380" stroke="#bdcdd5"/>
+    <g fill="#455e6b" font-size="16">
+      <text x="20" y="526">Some entries combine several changes.</text>
+      <text x="20" y="548">Other attempts include lower scores and repeats.</text>
+      <text x="20" y="570">The next entry, P41, fell to 0.1927.</text>
+    </g>
+  </g>
+</svg>

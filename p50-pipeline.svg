@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="504" viewBox="0 0 400 420" role="img" aria-labelledby="title desc" lang="en">
+  <title id="title">How P50 predicts cells for one knockdown</title>
+  <desc id="desc">P50 averages measured effects from public screens and applies them to the new line’s controls. It estimates the average cell’s RNA composition and the pooled RNA profile separately. P50 uses control-derived depths to generate cells and redistributes integer counts to match the adjusted pooled totals.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0 0L6 3L0 6Z" fill="#455e6b"/>
+    </marker>
+  </defs>
+  <rect width="400" height="420" fill="#fff"/>
+  <g fill="none" stroke="#455e6b" stroke-width="1.6" marker-end="url(#arrow)">
+    <path d="M100 68v17"/><path d="M300 68v17"/>
+    <path d="M100 138v22"/><path d="M300 138v22"/>
+    <path d="M100 228v21"/><path d="M300 228v21"/>
+    <path d="M100 322v23"/><path d="M300 322v23"/>
+  </g>
+  <g fill="#eaf3f7" stroke="#bdcdd5">
+    <rect x="6" y="8" width="187" height="60" rx="6"/><rect x="207" y="8" width="187" height="60" rx="6"/>
+    <rect x="6" y="87" width="388" height="51" rx="6"/>
+    <rect x="6" y="162" width="187" height="66" rx="6"/><rect x="207" y="162" width="187" height="66" rx="6"/>
+    <rect x="6" y="251" width="187" height="71" rx="6"/><rect x="207" y="251" width="187" height="71" rx="6"/>
+    <rect x="6" y="347" width="388" height="66" rx="6" fill="#176184"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#172e3c" text-anchor="middle">
+    <text x="100" y="33" font-weight="700">7 source tables</text><text x="100" y="54">Same knockdown</text>
+    <text x="300" y="33" font-weight="700">18,400 controls</text><text x="300" y="54">18,533 genes</text>
+    <text x="200" y="109">Transfer effects on 17,918 genes.</text><text x="200" y="129">Apply them to the new line’s controls.</text>
+    <text x="100" y="189" font-weight="700">Average cell</text><text x="100" y="212">18,533 fractions</text>
+    <text x="300" y="189" font-weight="700">Pooled RNA</text><text x="300" y="212">18,533 fractions</text>
+    <text x="100" y="275">Adjust the mean</text><text x="100" y="294">using control</text><text x="100" y="313">RNA fractions</text>
+    <text x="300" y="275">Scale effects, apply</text><text x="300" y="294">rank-16 ridge, then</text><text x="300" y="313">remove 20 control axes</text>
+    <text x="200" y="374" fill="#fff" font-weight="700">Draw 400 cells × 18,533 genes</text>
+    <text x="200" y="398" fill="#fff">Vary by depth, then match gene totals.</text>
+  </g>
+</svg>

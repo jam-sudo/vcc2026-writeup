@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.title | escape }}</title>
+  <meta name="description" content="{{ site.description | escape }}">
+  <link rel="canonical" href="{{ '/' | absolute_url }}">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{{ site.title | escape }}">
+  <meta property="og:description" content="{{ site.description | escape }}">
+  <meta property="og:url" content="{{ '/' | absolute_url }}">
+  <meta property="og:image" content="{{ '/preview.png' | absolute_url }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="P50 scored 0.7034 for knockdown discrimination and −0.0201 for DE overlap.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.github.build_revision }}">
+  <style>
+    .markdown-body { max-width: 48rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.65; }
+    .markdown-body img { display: block; margin: 1.5rem auto; }
+    .markdown-body summary { cursor: pointer; color: #176184; font-weight: 600; }
+    .markdown-body details { margin: 1rem 0; }
+    .markdown-body details[open] summary { margin-bottom: 1rem; }
+    .markdown-body code { white-space: normal; overflow-wrap: anywhere; }
+    @media (max-width: 480px) {
+      .markdown-body { margin: 1.5rem auto; }
+      .markdown-body table { font-size: 0.875rem; }
+      .markdown-body table :is(th, td) { padding: 5px 4px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="markdown-body">{{ content }}</main>
+</body>
+</html>
