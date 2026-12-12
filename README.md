@@ -22,7 +22,7 @@ All 300 final targets had measurements in at least one of my source screens. The
 ![For one knockdown, P50 combines public measurements with 18,400 control cells from a new line. The average-cell and pooled profiles jointly determine the counts in 400 cells across 18,533 genes.](p50-pipeline.svg)
 
 1. For each target, I estimated how RNA levels changed relative to controls in each public screen that measured the knockdown. I averaged the available evidence gene by gene, giving the three CD4 donors the weight of one source between them.
-2. I applied the transferred effects to each destination line’s control profile. I predicted the average cell’s RNA composition separately from each gene’s share of the pooled RNA. Cells with more RNA contribute more to the pooled profile.
+2. I applied the transferred effects to each destination line’s control profile. I predicted the average cell’s RNA composition separately from each gene’s share of the pooled RNA. Cells with more RNA contribute more to the pooled profile. For the average cell, I adjusted the transferred log ratios with an offset estimated from those controls.
 3. To adjust the pooled profile, I set the overall effect size using each line’s controls, estimated a correction with a rank-16 ridge regression fitted on source screens, and removed effects along the 20 strongest patterns of variation in the destination’s own controls.
 4. For each knockdown I sampled sequencing depths from the destination’s controls and drew RNA counts for 400 cells, varying their composition with depth. I redistributed integer counts among the cells so each gene’s total matched the rounded pooled prediction. Across three lines and 300 knockdowns per line, I submitted **360,000 cells by 18,533 genes**.
 
@@ -33,6 +33,8 @@ All 300 final targets had measurements in at least one of my source screens. The
 
 I used `F(q) = log(1 + 50,000 q)` element by element, where *q* is a vector of gene fractions.
 
+**Average-cell offset.** For each eligible gene except the knockdown gene, I added `log(mean per-cell fraction / pooled fraction)` to its transferred log ratio. I computed both fractions from the new line’s controls on the same set of supported genes.
+
 **Residual fit.** Each training row paired a source screen or donor with one knockdown. I estimated the effect from the other source groups, excluding the entire group I was predicting. The input matrix held 3,584 rows (7 × 512) of transferred log ratios on 7,388 shared genes. I centred each donor’s rows, projected them onto 16 weighted singular vectors and scaled each component by its training root mean square.
 
 For each output gene *g*, I fitted `β = (ZᵀWZ + 0.1 I)⁻¹ ZᵀWy` on the rows that measured it. *Z* holds the 16 scores. The weights in *W* balance groups, donors and targets, then sum to one for that gene. The response *y* is the donor-centred difference between measured and predicted pooled expression in F space. Before taking the difference I matched the measured RNA mass on the eligible genes to the centred prediction and excluded the knockdown gene. The coefficient matrix has 16 rows and 17,918 gene columns. On the final panel I excluded all 300 target genes from the correction.
@@ -41,7 +43,7 @@ For each output gene *g*, I fitted `β = (ZᵀWZ + 0.1 I)⁻¹ ZᵀWy` on the ro
 
 **Depth split.** I sorted the 400 sampled depths into equal halves. Let *s* be the fraction of total depth in the lower half, *m* the requested average cell and *b* the adjusted pooled profile. The two profiles are `m + h` and `m − h`, where `h = (m − b) / (1 − 2s)`. Their simple mean is *m* and their depth-weighted mean is *b* before clipping. If the halves have effectively equal total depth, I use *b* for both. Otherwise I clip negative fractions and renormalise each profile before negative-binomial sampling.
 
-The final integer adjustment enforces gene totals and can change cell depths. In a post-competition audit I held the saved depths and gene totals fixed. In 32 of 900 blocks, at least one requested average gene fraction lay more than 0.1 percentage points outside the range any redistribution could achieve.
+The final integer adjustment enforces gene totals and can change cell depths. After the competition I held the saved depths and gene totals fixed for each group of 400 cells. In 32 of 900 groups, the requested mean fraction for at least one gene lay more than 0.1 percentage points outside its attainable range. Genes compete for space in the same cells. Checking their combined fractions brought the total to **38 of 900**.
 
 </details>
 
@@ -178,7 +180,9 @@ I kept two later changes despite failed tests on generated counts. First, I capp
 
 Then, for E and F, I filtered pooled effects by agreement between source screens about their direction, and readjusted the amplitude so the predictions kept the spread they had before filtering. I chose that filter after comparing candidates at the same predicted spread.
 
-For P50, I gave line D more margin in two steps. First I lowered D's overall pooled-effect amplitude, aiming at 96% of my control-based estimate of the allowance. Then I picked out 16 targets in D whose predicted pooled effect was weaker than the line's median and which had an expressed gene with a nearby promoter. The neighbouring gene only helped select the target. For each of the 16, I multiplied the transferred pooled effect by 0.25 across the whole predicted gene profile, before applying the ridge correction and the promoter cap.
+For P50, I gave line D more margin in two steps. First I lowered D's overall pooled-effect amplitude, aiming at 96% of my control-based estimate of the allowance. Then I picked out 16 targets in D whose predicted pooled effect was weaker than the line's median and which had an expressed gene with a nearby promoter.
+
+For each of the 16, I multiplied the pooled-effect amplitude for the whole gene profile by **0.25**. That same factor scaled the transferred effect, the centring adjustment and the rank-16 ridge correction. I then applied the promoter cap. I left the requested average-cell profile unchanged.
 
 Before uploading, I checked that the saved gene totals matched my rounded predictions for all 900 groups and that the E and F count blocks matched P49 byte for byte. The saved prediction used about **95.5%** of the allowance estimate in D and **99.1%** in E and F. I uploaded P50 on November 2 UTC.
 
@@ -313,6 +317,10 @@ I selected 70 on those same development panels, and RPE1 comes from the same stu
 ### Did a closer match to the requested average help?
 
 On December 11 I changed how Public-L1 distributed counts while holding gene totals and cell depths fixed. The average cell came closer to its requested composition in all 728 paired draws. The two-seed local score still fell by **0.0015 on H1** and **0.0036 on RPE1**. I kept the original generator.
+
+The new generator also mixed counts from different synthetic cells, so the comparison could not isolate the effect of matching the mean. On both panels, cell compositions varied less and I detected more genes per cell. The scorer’s jackknife estimate of sampling noise in the predicted cells fell by 7.1% on H1 and 3.8% on RPE1 before capping. Raw MSE rose, but scaled MSE stayed at zero. Gene overlap improved while direction fidelity and reach fell.
+
+For any set of genes on either panel, the requested mean fraction was at most **0.017 percentage points** outside its attainable range. The test left open whether redistribution would help in the 38 P50 groups where the gap exceeded 0.1 percentage points.
 
 ## Other models I tested
 

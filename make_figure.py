@@ -99,21 +99,24 @@ metrics = [
 assert round(sum(score for _, score in metrics) / len(metrics), 4) == 0.1828
 
 bars = []
+descriptions = []
 zero_x = 35
 for i, (label, score) in enumerate(metrics):
+    value = f"{score:.4f}".replace("-", "−")
+    descriptions.append(f"{label} {value}")
     y = 84 + i * 46
     width = abs(score) * 425
     x = zero_x if score >= 0 else zero_x - width
     color = "#176184" if score >= 0 else "#964623"
     bars.append(f'''    <text x="16" y="{y}">{escape(label)}</text>
-    <text x="383" y="{y}" text-anchor="end">{score:.4f}</text>
+    <text x="383" y="{y}" text-anchor="end">{value}</text>
     <rect x="{x:.2f}" y="{y + 5}" width="{width:.2f}" height="10" fill="{color}"/>
-    <path d="M{zero_x} {y + 2}v16" stroke="#455e6b"/>''')
+    <path d="M{zero_x} {y + 4}v12" stroke="#455e6b"/>''')
 
 out = Path(__file__).with_name("p50-metrics.svg")
 out.write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" width="480" height="420" viewBox="0 0 400 350" role="img" aria-labelledby="title desc" lang="en">
   <title id="title">P50 on the final panel</title>
-  <desc id="desc">{escape(". ".join(f"{label} {score:.4f}" for label, score in metrics))}.</desc>
+  <desc id="desc">{escape(". ".join(descriptions))}.</desc>
   <rect width="400" height="350" fill="#fff"/>
   <g font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#172e3c">
     <text x="16" y="33" font-size="25" font-weight="700">P50 on the final panel</text>
