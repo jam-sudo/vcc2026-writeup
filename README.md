@@ -199,7 +199,7 @@ C14 would have extended the damping to 16 targets in E and 18 in F. Across two d
 
 ## What I predicted before the scores came out
 
-On November 14 I predicted my rank and the ordering of the six metrics. I finished inside my top 20–40% band. I got the strongest and weakest metrics right, but fold-change accuracy finished above MSE.
+On November 14 I predicted my overall rank and the order of my six scaled scores. I finished inside my top 20–40% band. I got the strongest and weakest metrics right, but my fold-change accuracy score was higher than my MSE score.
 
 <details markdown="1">
 <summary>My six pre-release forecasts and their outcomes</summary>
@@ -210,7 +210,7 @@ On November 14 I recorded six predictions. I rewrote the surrounding account aft
 |---|---|---|
 | 1 | Total 0.200; 80% interval 0.170 to 0.225 | My official score was **0.18280553**, inside the interval and 0.0172 below my point forecast. |
 | 2 | Position between the top 20% and the top 40% of teams with a final entry | I finished 177th of 807 teams, inside my predicted band. |
-| 3 | PDS far above the rest; reach and MSE next, within 0.05 of each other; then LFC error; fidelity and overlap lowest, each below 0.03 | I got the strongest and weakest metrics right. Reach and MSE were 0.0182 apart, but fold-change accuracy ranked above MSE. |
+| 3 | PDS far above the rest; reach and MSE next, within 0.05 of each other; then LFC error; fidelity and overlap lowest, each below 0.03 | I got the strongest and weakest metrics right. Reach and MSE were 0.0182 apart, but fold-change accuracy scored higher than MSE. |
 | 4 | PDS 0.69–0.75; MSE 0.12–0.20; LFC error 0.11–0.15; fidelity −0.05 to +0.02; reach 0.15–0.20; overlap −0.02 to +0.01 | Four of six fell inside. Reach at 0.1435 and overlap at −0.0201 both missed their lower bounds. |
 | 5 | No line's MSE score is 0, and E and F are not more than 0.05 below D | Open. My released result gives only aggregate MSE. |
 | 6 | Teams whose validation best was 0.30–0.31 stay at least 0.06 above me | On November 23 I matched 8 of 25 teams in the observed band by stable team ID. All eight finished at least 0.06 ahead, with a smallest gap of 0.0856. I have no matched final score for the other 17. |
@@ -221,25 +221,27 @@ On November 14 I recorded six predictions. I rewrote the surrounding account aft
 
 ## Where P50 gained and lost points
 
-The score averages six metrics. Zero is the result for the line’s mean knockdown response. One estimates the agreement between experimental replicates. P50’s strongest metric was perturbation discrimination (PDS). DE overlap was the only one below zero. [Final scores for all teams](https://virtualcellchallenge.org/api/leaderboard?get_final=true)
+Among 807 teams, I ranked **141st** in perturbation discrimination (PDS) and **164th** in predicting pooled expression (MSE). I had more trouble predicting which genes changed significantly (510th in DE overlap) and in which direction (424th in direction fidelity).
+
+MSE was my fourth-highest scaled score but my second-best rank. I calculated each rank by sorting all 807 teams on that metric using [Arc’s unrounded final scores](https://virtualcellchallenge.org/api/leaderboard?get_final=true).
 
 ![Six scaled P50 scores. Target ranking leads at 0.7034. DE overlap is the only negative score at −0.0201.](p50-metrics.svg)
 
-P40 and P50 were scored on different panels. Each panel sets its own reference for zero.
+Zero represents the mean knockdown response for each cell line. One estimates the agreement between experimental replicates. DE overlap was the only metric where P50 fell below zero.
 
 <details markdown="1">
-<summary>P40 validation and P50 final scores, with scaling notes</summary>
+<summary>P50 scores and ranks, P40 validation scores and scaling notes</summary>
 
-| Scaled metric | P40 (val.) | P50 (final) |
-|---|---:|---:|
-| Target ranking (PDS) | 0.7233 | 0.7034 |
-| Pooled expression error (MSE) | 0.1725 | 0.1253 |
-| Fold-change accuracy (LFC) | 0.1319 | 0.1314 |
-| Direction fidelity | −0.0328 | 0.0135 |
-| Reach of correct directions in the ranked predictions | 0.1809 | 0.1435 |
-| Overlap of genes called significantly changed | −0.0086 | −0.0201 |
+| Scaled metric | P40 (val.) | P50 (final) | P50 rank (of 807) |
+|---|---:|---:|---:|
+| Target ranking (PDS) | 0.7233 | 0.7034 | 141 |
+| Pooled expression error (MSE) | 0.1725 | 0.1253 | 164 |
+| Fold-change accuracy (LFC) | 0.1319 | 0.1314 | 307 |
+| Direction fidelity | −0.0328 | 0.0135 | 424 |
+| Reach of correct directions in the ranked predictions | 0.1809 | 0.1435 | 234 |
+| Overlap of genes called significantly changed | −0.0086 | −0.0201 | 510 |
 
-I read each column against its own reference. The official score averages the six scaled metrics equally across the three lines. Zero represents the mean response across knockdowns. I read one as the scorer's estimate of a repeat experiment. It comes from the agreement between two halves of the same reference data, averaged over five splits.
+P40 and P50 were scored on different panels, each with its own reference for zero. The official score averages the six scaled metrics equally across the three lines. To estimate agreement between replicates, the scorer compares two halves of the same reference data and averages over five splits.
 
 Fold-change accuracy is a partial exception. There the scorer uses the full reference to choose the eligible genes and set the denominator, and only the two fold-change vectors come from the separate halves. The scorer clamps MSE to [0, 1] per line and floors fold-change accuracy at −6. The remaining four metrics are unclamped. [Metric definitions and scaling](https://github.com/ArcInstitute/cell-eval2/blob/ddfc5df73c997b2f113a560bd863fb068f2b453a/docs/vcc2026_metrics/vcc2026-metrics.md)
 
